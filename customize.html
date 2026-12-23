@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customize Your Outfit | StyleCraft Studio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/customize.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+</script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            StyleCraft<span>Studio.</span>
+        </a>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+    </header>
+
+    <main>
+
+        <!-- Editor Heading -->
+        <section class="customize-heading">
+            <span>LET YOUR CREATIVITY FLOW ✨</span>
+            <h1>Design It. Wear It. <span>Own It.</span></h1>
+            <p>Turn your everyday outfit into something extraordinary.</p>
+        </section>
+
+        <!-- Customization Workspace -->
+        <section class="customize-workspace">
+
+            <!-- Clothing Preview -->
+            <div class="preview-area">
+
+                <div class="preview-header">
+                    <h2>Your Design</h2>
+                    <span id="selected-product-name">T-Shirt</span>
+                </div>
+
+                <div class="clothing-preview" id="clothing-preview">
+
+                    <div id="preview-3d"></div>
+
+                </div>
+
+            </div>
+
+            <!-- Editing Controls -->
+            <div class="editor-controls">
+
+                <!-- Color -->
+                <div class="control-group">
+                    <h3>🎨 Choose Your Color</h3>
+
+                    <div class="color-options">
+                        <button class="color-btn" data-color="#ffffff" style="background:#ffffff;"></button>
+                        <button class="color-btn" data-color="#000000" style="background:#000000;"></button>
+                        <button class="color-btn" data-color="#7047eb" style="background:#7047eb;"></button>
+                        <button class="color-btn" data-color="#ff5c9a" style="background:#ff5c9a;"></button>
+                        <button class="color-btn" data-color="#ffd166" style="background:#ffd166;"></button>
+                        <button class="color-btn" data-color="#8ac926" style="background:#8ac926;"></button>
+                    </div>
+
+                    <div class="custom-color-picker">
+                        <label for="custom-color">Choose any color</label>
+
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="custom-color" value="#7047eb">
+                            <span id="color-code">#7047EB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pattern -->
+                <!-- Pattern Customization -->
+                <div class="control-group">
+                    <h3>🧵 Choose Pattern</h3>
+
+                    <select id="pattern-select">
+                        <option value="solid">Solid</option>
+                        <option value="polka">Polka Dots</option>
+                        <option value="stripes">Stripes</option>
+                        <option value="checks">Checks</option>
+                        <option value="floral">Floral</option>
+                        <option value="geometric">Geometric</option>
+                    </select>
+
+                    <label for="pattern-color">Pattern Color</label>
+                    <input type="color" id="pattern-color" value="#ffffff">
+                </div>
+
+                <!-- Text Customization -->
+                <div class="control-group">
+                    <h3>✍️ Add Your Text</h3>
+
+                    <input
+                        type="text"
+                        id="custom-text"
+                        placeholder="Write something creative..."
+                    >
+
+                    <label for="text-color">Text Color</label>
+                    <input type="color" id="text-color" value="#000000">
+
+                    <label for="font-family">Font Style</label>
+                    <select id="font-family">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Impact">Impact</option>
+                        <option value="cursive">Cursive</option>
+                        <option value="monospace">Monospace</option>
+                    </select>
+
+                    <label for="font-size">Font Size</label>
+                    <input
+                        type="range"
+                        id="font-size"
+                        min="12"
+                        max="60"
+                        value="30"
+                    >
+                </div>
+
+                <!-- Size -->
+                <div class="control-group">
+                    <h3>👕 Select Size</h3>
+
+                    <select id="clothing-size">
+                        <option value="">Choose Size</option>
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra Large</option>
+                    </select>
+                </div>
+
+                <button id="add-to-cart">Add to Cart →</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/customize.js"></script>
+
+</body>
+</html>

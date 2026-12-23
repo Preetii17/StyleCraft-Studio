@@ -1,0 +1,261 @@
+/* CUSTOMIZATION PAGE */
+
+body {
+    background: #fffaf6;
+}
+
+/* Navigation */
+
+.back-home {
+    color: #7047EB;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back-home:hover {
+    color: #FF5C9A;
+}
+
+/* Page Heading */
+
+.customize-heading {
+    text-align: center;
+    padding: 55px 20px 40px;
+    background: linear-gradient(120deg, #F1EDFF, #FFF0F5);
+}
+
+.customize-heading > span {
+    color: #FF5C9A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.customize-heading h1 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin: 12px 0;
+    font-weight: 800;
+}
+
+.customize-heading h1 span {
+    color: #7047EB;
+}
+
+.customize-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Workspace */
+
+.customize-workspace {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Preview */
+
+.preview-area,
+.editor-controls {
+    background: white;
+    padding: 25px;
+    border: 2px solid #eee8fb;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px #7047eb12;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.preview-header h2 {
+    font-size: 19px;
+}
+
+#selected-product-name {
+    background: #FFD166;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.clothing-preview {
+    min-height: 470px;
+    margin-top: 20px;
+    border: 2px dashed #dfd2ff;
+    border-radius: 20px;
+    background: radial-gradient(circle, white, #F1EDFF);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Controls */
+
+.editor-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-group {
+    padding: 18px;
+    background: #fbf9ff;
+    border: 1px solid #eee8fb;
+    border-radius: 17px;
+}
+
+.control-group h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* Colors */
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.color-btn {
+    width: 38px;
+    height: 38px;
+    border: 3px solid white;
+    outline: 1px solid #ddd;
+    border-radius: 50%;
+    transition: .2s;
+}
+
+.color-btn:hover {
+    transform: scale(1.15);
+    outline: 2px solid #7047EB;
+}
+
+.custom-color-picker {
+    margin-top: 18px;
+}
+
+.custom-color-picker label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.color-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#custom-color {
+    width: 60px;
+    height: 45px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#color-code {
+    padding: 10px 15px;
+    background: #F1EDFF;
+    color: #7047EB;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Inputs */
+
+.control-group select,
+.control-group input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e5e0f0;
+    border-radius: 11px;
+    background: white;
+    outline: none;
+}
+
+.control-group select:focus,
+.control-group input[type="text"]:focus {
+    border-color: #7047EB;
+}
+
+.control-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #c9b8f5;
+    border-radius: 10px;
+}
+
+#add-to-cart {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #7047EB, #FF5C9A);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+#add-to-cart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #7047eb30;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .customize-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .customize-heading {
+        padding: 40px 15px;
+    }
+
+    .customize-workspace {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .preview-area,
+    .editor-controls {
+        padding: 17px;
+    }
+
+    .clothing-preview {
+        min-height: 350px;
+    }
+}
+
+/* 3D Clothing Preview */
+#preview-3d {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    position: relative;
+}
+
+#preview-3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
