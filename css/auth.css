@@ -88,6 +88,20 @@ body {
     box-shadow: 0 0 0 3px rgba(112, 71, 235, 0.1);
 }
 
+.form-message {
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.form-message.error {
+    color: #e63946;
+}
+
+.form-message.success {
+    color: #218838;
+}
+
 /* Button */
 .auth-btn {
     width: 100%;
