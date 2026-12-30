@@ -1,5 +1,6 @@
 const express = require("express");
 const db = require("./db");
+const bcrypt = require("bcrypt");
 
 const app = express();
 
@@ -14,11 +15,82 @@ app.post("/api/signup", (req, res) => {
 
     const { fullname, email, password, confirmPassword } = req.body;
 
-    res.json({
-        message: "Sign Up API received your request!",
-        fullname: fullname,
-        email: email
+    if (!fullname || !email || !password || !confirmPassword) {
+    return res.status(400).json({
+        message: "All fields are required!"
     });
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        return res.status(400).json({
+            message: "Please enter a valid email address!"
+        });
+    }
+
+    // Password length validation
+    if (password.length < 8) {
+        return res.status(400).json({
+            message: "Password must be at least 8 characters long!"
+        });
+    }
+
+    // Confirm password validation
+    if (password !== confirmPassword) {
+        return res.status(400).json({
+            message: "Passwords do not match!"
+        });
+    }
+
+   // Check if email already exists
+    db.query(
+        "SELECT id FROM users WHERE email = ?",
+        [email],
+        (err, results) => {
+
+            if (err) {
+                return res.status(500).json({
+                    message: "Database error!"
+                });
+            }
+
+            if (results.length > 0) {
+                return res.status(409).json({
+                    message: "Email already registered!"
+                });
+            }
+
+           // Hash the password
+            bcrypt.hash(password, 10, (err, hashedPassword) => {
+
+                if (err) {
+                    return res.status(500).json({
+                        message: "Password hashing failed!"
+                    });
+                }
+
+                // Insert user into database
+                db.query(
+                    "INSERT INTO users (fullname, email, password) VALUES (?, ?, ?)",
+                    [fullname, email, hashedPassword],
+                    (err, result) => {
+
+                        if (err) {
+                            return res.status(500).json({
+                                message: "User registration failed!"
+                            });
+                        }
+
+                        return res.status(201).json({
+                            message: "Registration successful!"
+                        });
+                    }
+                );
+
+            });
+        }
+    );
 
 });
 
