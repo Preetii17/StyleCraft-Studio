@@ -1,12 +1,19 @@
 const express = require("express");
+const cors = require("cors");
 const db = require("./db");
 const bcrypt = require("bcrypt");
 
 const app = express();
 
-const PORT = 3000;
+app.use(cors({
+    origin: "http://127.0.0.1:5500",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type"]
+}));
 
 app.use(express.json());
+
+const PORT = 3000;
 
 // Sign Up API
 app.post("/api/signup", (req, res) => {

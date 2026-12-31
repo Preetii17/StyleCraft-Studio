@@ -62,9 +62,38 @@ if (signupForm) {
             return;
         }
 
-        // Success
-        message.textContent = "Account created successfully!";
-        message.className = "form-message success";
+        // Send signup data to backend
+        fetch("http://127.0.0.1:3000/api/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                fullname: fullname,
+                email: email,
+                password: password,
+                confirmPassword: confirmPassword
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+
+            message.textContent = data.message;
+
+            if (data.message === "Registration successful!") {
+                message.className = "form-message success";
+                signupForm.reset();
+            } else {
+                message.className = "form-message error";
+            }
+
+        })
+        .catch(error => {
+            console.error("Signup error:", error);
+
+            message.textContent = "Something went wrong. Please try again.";
+            message.className = "form-message error";
+        });
     });
 }
 
@@ -109,9 +138,36 @@ if (loginForm) {
             return;
         }
 
-        message.textContent = "Login form validated successfully!";
-        message.className = "form-message success";
+        // Send login data to backend
+        fetch("http://127.0.0.1:3000/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
 
+            message.textContent = data.message;
+
+            if (data.message === "Login successful!") {
+                message.className = "form-message success";
+                loginForm.reset();
+            } else {
+                message.className = "form-message error";
+            }
+
+        })
+        .catch(error => {
+            console.error("Login error:", error);
+
+            message.textContent = "Something went wrong. Please try again.";
+            message.className = "form-message error";
+        });
     });
 
-}
+}                    
