@@ -94,6 +94,62 @@ app.post("/api/signup", (req, res) => {
 
 });
 
+// Login API
+app.post("/api/login", (req, res) => {
+
+    const { email, password } = req.body;
+    if (!email || !password) {
+        return res.status(400).json({
+            message: "Email and password are required!"
+        });
+    }
+
+    db.query(
+        "SELECT * FROM users WHERE email = ?",
+        [email],
+        (err, results) => {
+
+            if (err) {
+                return res.status(500).json({
+                    message: "Database error!"
+                });
+            }
+            if (results.length === 0) {
+                return res.status(404).json({
+                    message: "User not found!"
+                });
+            }
+            //Get user details
+            const user = results[0];
+            const storedHashedPassword = user.password;
+            
+            bcrypt.compare(password, storedHashedPassword, (err, isMatch) => {
+                if (err) {
+                    return res.status(500).json({
+                        message: "Password comparison failed!"
+                    });
+                }
+
+                if (!isMatch) {
+                    return res.status(401).json({
+                        message: "Invalid password!"
+                    });
+                }
+
+                return res.status(200).json({
+                    message: "Login successful!",
+                    user: {
+                        id: user.id,
+                        fullname: user.fullname,
+                        email: user.email
+                    }
+                });
+            });
+
+        }
+    );
+});
+
 // Home route
 app.get("/", (req, res) => {
     res.send("Welcome to StyleCraft Studio Backend!");
