@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const db = require("./db");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
 const app = express();
 
@@ -14,6 +15,32 @@ app.use(cors({
 app.use(express.json());
 
 const PORT = 3000;
+// JWT Authentication Middleware
+function authenticateToken(req, res, next) {
+
+    const authHeader = req.headers["authorization"];
+
+    const token = authHeader && authHeader.split(" ")[1];
+
+    if (!token) {
+        return res.status(401).json({
+            message: "Access denied. No token provided!"
+        });
+    }
+
+    jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+
+        if (err) {
+            return res.status(403).json({
+                message: "Invalid or expired token!"
+            });
+        }
+
+        req.user = user;
+
+        next();
+    });
+}
 
 // Sign Up API
 app.post("/api/signup", (req, res) => {
@@ -143,14 +170,28 @@ app.post("/api/login", (req, res) => {
                     });
                 }
 
+                // Generate JWT token
+                const token = jwt.sign(
+                    {
+                        id: user.id,
+                        email: user.email
+                    },
+                    process.env.JWT_SECRET,
+                    {
+                        expiresIn: "1h"
+                    }
+                );
+
                 return res.status(200).json({
                     message: "Login successful!",
+                    token: token,
                     user: {
                         id: user.id,
                         fullname: user.fullname,
                         email: user.email
                     }
                 });
+                
             });
 
         }
@@ -160,6 +201,15 @@ app.post("/api/login", (req, res) => {
 // Home route
 app.get("/", (req, res) => {
     res.send("Welcome to StyleCraft Studio Backend!");
+});
+// Protected User Profile API
+app.get("/api/profile", authenticateToken, (req, res) => {
+
+    res.status(200).json({
+        message: "Welcome! You are authenticated.",
+        user: req.user
+    });
+
 });
 
 // Start server
